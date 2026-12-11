@@ -423,22 +423,6 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
   },
   {
-    id: "opico-emoji",
-    title: "Opico Emoji Keyboard",
-    category: "Open Source & Bots",
-    year: "2020",
-    shortDesc:
-      "Open-source contribution adding fuzzy search and expanded emoji vocabulary.",
-    fullDesc:
-      "Contributed to the open-source React Native emoji picker (`react-native-emoji-input`), significantly improving emoji discoverability through fuzzy matching and an expanded keyword vocabulary.",
-    image: "/images/portfolio/opico-poster.png",
-    demoGif: "/images/portfolio/opico.gif",
-    url: "https://github.com/sskhandek/react-native-emoji-input",
-    urlLabel: "View Repository",
-    tags: ["React Native", "JavaScript", "Open Source", "Fuzzy Search"],
-    featured: true,
-  },
-  {
     id: "github-app",
     title: "GitHub Mobile Client",
     category: "Web & Apps",
