@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Henry Woo — Software Engineer & Tinkerer</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Henry Woo — Chicago-based Software Engineer at Google, UIUC CS alum, 3D printing & CAD maker, and builder."
+    />
+    <meta property="og:title" content="Henry Woo — Software Engineer & Tinkerer" />
+    <meta
+      property="og:description"
+      content="Chicago-based Software Engineer, CAD & 3D printing tinkerer, and UIUC CS alum."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://henrycwoo.github.io/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        const stored = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (stored === "dark" || (!stored && prefersDark)) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-blue-500/20 selection:text-blue-700 dark:selection:bg-blue-400/25 dark:selection:text-blue-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
