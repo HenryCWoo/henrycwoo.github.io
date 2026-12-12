@@ -27,30 +27,26 @@ interface AboutBentoProps {
   onSelectSkill: (skill: string) => void;
 }
 
-type PrintMode = "wireframe" | "fine" | "draft";
+type PrintMode = "fusion360" | "fun" | "useful";
 
 const PRINT_MODES: Record<
   PrintMode,
-  { label: string; layer: string; lines: number; strokeDash?: string; time: string }
+  { label: string; caption: string; tag: string }
 > = {
-  wireframe: {
+  fusion360: {
     label: "Fusion 360",
-    layer: "Fusion 360 · Parametric CAD",
-    lines: 0,
-    strokeDash: "4 3",
-    time: "CAD",
+    caption: "Fusion 360 · Parametric CAD",
+    tag: "CAD",
   },
-  fine: {
-    label: "0.16mm Fine",
-    layer: "0.16 mm · Functional PLA+",
-    lines: 9,
-    time: "2h 14m",
+  fun: {
+    label: "Fun",
+    caption: "Articulated Desk Buddy · PLA+",
+    tag: "Fun",
   },
-  draft: {
-    label: "0.28mm Draft",
-    layer: "0.28 mm · Rapid Prototype",
-    lines: 5,
-    time: "0h 48m",
+  useful: {
+    label: "Useful",
+    caption: "Desk Mount & Tray · PETG",
+    tag: "Useful",
   },
 };
 
@@ -59,7 +55,7 @@ export function AboutBento({ onSelectSkill }: AboutBentoProps) {
   const [selectedSpot, setSelectedSpot] = useState(0);
   const [selectedGame, setSelectedGame] = useState(0);
   const [selectedArt, setSelectedArt] = useState(0);
-  const [printMode, setPrintMode] = useState<PrintMode>("wireframe");
+  const [printMode, setPrintMode] = useState<PrintMode>("fusion360");
   const [copied, setCopied] = useState(false);
 
   const activeSport = SPORTS[selectedSport];
@@ -188,7 +184,7 @@ export function AboutBento({ onSelectSkill }: AboutBentoProps) {
                   Fusion 360 &amp; 3D Printing
                 </span>
                 <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-700 dark:text-blue-300">
-                  {activePrint.time}
+                  {activePrint.tag}
                 </span>
               </div>
 
@@ -212,69 +208,32 @@ export function AboutBento({ onSelectSkill }: AboutBentoProps) {
                       className="fill-blue-500/10 dark:fill-blue-400/10 stroke-blue-500/35 dark:stroke-blue-400/35"
                       strokeWidth="1.2"
                     />
-                    <motion.g
-                      animate={{ y: printMode === "wireframe" ? -4 : 0 }}
-                      transition={{ type: "spring", stiffness: 220, damping: 18 }}
-                    >
-                      <polygon
-                        points="70,22 106,38 70,54 34,38"
-                        className={
-                          printMode === "wireframe"
-                            ? "fill-blue-500/5 stroke-blue-600 dark:stroke-blue-400"
-                            : "fill-blue-500/20 dark:fill-blue-400/25 stroke-blue-600 dark:stroke-blue-400"
-                        }
-                        strokeWidth="1.6"
-                        strokeDasharray={activePrint.strokeDash}
-                      />
-                      <polygon
-                        points="34,38 70,54 70,92 34,76"
-                        className={
-                          printMode === "wireframe"
-                            ? "fill-transparent stroke-blue-600/80 dark:stroke-blue-400/80"
-                            : "fill-blue-600/25 dark:fill-blue-500/30 stroke-blue-600 dark:stroke-blue-400"
-                        }
-                        strokeWidth="1.6"
-                        strokeDasharray={activePrint.strokeDash}
-                      />
-                      <polygon
-                        points="70,54 106,38 106,76 70,92"
-                        className={
-                          printMode === "wireframe"
-                            ? "fill-transparent stroke-orange-500/85 dark:stroke-orange-400/85"
-                            : "fill-orange-500/20 dark:fill-orange-400/25 stroke-orange-500 dark:stroke-orange-400"
-                        }
-                        strokeWidth="1.6"
-                        strokeDasharray={activePrint.strokeDash}
-                      />
-                      {activePrint.lines > 0 &&
-                        Array.from({ length: activePrint.lines }).map((_, i) => {
-                          const t = (i + 1) / (activePrint.lines + 1);
-                          const yL1 = 38 + t * 38;
-                          const yMid = 54 + t * 38;
-                          const yR1 = 38 + t * 38;
-                          return (
-                            <g key={i} className="opacity-55">
-                              <line
-                                x1="34"
-                                y1={yL1}
-                                x2="70"
-                                y2={yMid}
-                                className="stroke-blue-700 dark:stroke-blue-300"
-                                strokeWidth="0.9"
-                              />
-                              <line
-                                x1="70"
-                                y1={yMid}
-                                x2="106"
-                                y2={yR1}
-                                className="stroke-orange-600 dark:stroke-orange-300"
-                                strokeWidth="0.9"
-                              />
-                            </g>
-                          );
-                        })}
-                      {printMode === "wireframe" &&
-                        [
+                    {printMode === "fusion360" && (
+                      <motion.g
+                        key="fusion360"
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: -2 }}
+                        transition={{ type: "spring", stiffness: 220, damping: 18 }}
+                      >
+                        <polygon
+                          points="70,22 106,38 70,54 34,38"
+                          className="fill-blue-500/5 stroke-blue-600 dark:stroke-blue-400"
+                          strokeWidth="1.6"
+                          strokeDasharray="4 3"
+                        />
+                        <polygon
+                          points="34,38 70,54 70,92 34,76"
+                          className="fill-transparent stroke-blue-600/80 dark:stroke-blue-400/80"
+                          strokeWidth="1.6"
+                          strokeDasharray="4 3"
+                        />
+                        <polygon
+                          points="70,54 106,38 106,76 70,92"
+                          className="fill-transparent stroke-orange-500/85 dark:stroke-orange-400/85"
+                          strokeWidth="1.6"
+                          strokeDasharray="4 3"
+                        />
+                        {[
                           [70, 22],
                           [106, 38],
                           [70, 54],
@@ -291,7 +250,106 @@ export function AboutBento({ onSelectSkill }: AboutBentoProps) {
                             className="fill-orange-500 dark:fill-amber-400"
                           />
                         ))}
-                    </motion.g>
+                      </motion.g>
+                    )}
+
+                    {printMode === "fun" && (
+                      <motion.g
+                        key="fun"
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ type: "spring", stiffness: 240, damping: 18 }}
+                      >
+                        {/* Fun Print: Playful 3D-printed desk buddy / stacked mascot */}
+                        {/* Base body */}
+                        <polygon
+                          points="70,48 98,60 70,72 42,60"
+                          className="fill-blue-500/20 dark:fill-blue-400/25 stroke-blue-600 dark:stroke-blue-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="42,60 70,72 70,94 42,82"
+                          className="fill-blue-600/25 dark:fill-blue-500/30 stroke-blue-600 dark:stroke-blue-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="70,72 98,60 98,82 70,94"
+                          className="fill-orange-500/20 dark:fill-orange-400/25 stroke-orange-500 dark:stroke-orange-400"
+                          strokeWidth="1.5"
+                        />
+                        {/* Head */}
+                        <polygon
+                          points="70,22 90,31 70,40 50,31"
+                          className="fill-amber-400/30 dark:fill-amber-400/25 stroke-amber-600 dark:stroke-amber-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="50,31 70,40 70,58 50,49"
+                          className="fill-blue-500/25 dark:fill-blue-400/30 stroke-blue-600 dark:stroke-blue-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="70,40 90,31 90,49 70,58"
+                          className="fill-orange-500/25 dark:fill-orange-400/30 stroke-orange-500 dark:stroke-orange-400"
+                          strokeWidth="1.5"
+                        />
+                        {/* Cute eyes */}
+                        <circle cx="57" cy="42" r="1.8" className="fill-zinc-900 dark:fill-white" />
+                        <circle cx="64" cy="45" r="1.8" className="fill-zinc-900 dark:fill-white" />
+                      </motion.g>
+                    )}
+
+                    {printMode === "useful" && (
+                      <motion.g
+                        key="useful"
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ type: "spring", stiffness: 240, damping: 18 }}
+                      >
+                        {/* Useful Print: Functional L-bracket / desk organizer tray */}
+                        {/* Base tray */}
+                        <polygon
+                          points="70,58 110,75 70,92 30,75"
+                          className="fill-blue-500/20 dark:fill-blue-400/25 stroke-blue-600 dark:stroke-blue-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="30,75 70,92 70,99 30,82"
+                          className="fill-blue-600/30 dark:fill-blue-500/35 stroke-blue-600 dark:stroke-blue-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="70,92 110,75 110,82 70,99"
+                          className="fill-orange-500/25 dark:fill-orange-400/25 stroke-orange-500 dark:stroke-orange-400"
+                          strokeWidth="1.5"
+                        />
+                        {/* Vertical mount wall */}
+                        <polygon
+                          points="42,26 50,22 82,36 74,40"
+                          className="fill-blue-500/25 dark:fill-blue-400/30 stroke-blue-600 dark:stroke-blue-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="42,26 74,40 74,72 42,58"
+                          className="fill-blue-600/20 dark:fill-blue-500/25 stroke-blue-600 dark:stroke-blue-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="74,40 82,36 82,68 74,72"
+                          className="fill-orange-500/25 dark:fill-orange-400/25 stroke-orange-500 dark:stroke-orange-400"
+                          strokeWidth="1.5"
+                        />
+                        {/* Mounting screw hole */}
+                        <ellipse
+                          cx="58"
+                          cy="46"
+                          rx="3.2"
+                          ry="4.2"
+                          className="fill-white/80 dark:fill-zinc-900/80 stroke-orange-500 dark:stroke-orange-400"
+                          strokeWidth="1.3"
+                        />
+                      </motion.g>
+                    )}
                   </svg>
                 </div>
               </div>
@@ -302,12 +360,12 @@ export function AboutBento({ onSelectSkill }: AboutBentoProps) {
               <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-2">
                 <span className="inline-flex items-center gap-1">
                   <Layers className="w-3 h-3" />
-                  {activePrint.layer}
+                  {activePrint.caption}
                 </span>
                 <span>interactive</span>
               </div>
               <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-zinc-900/[0.05] dark:bg-white/[0.06]">
-                {(["wireframe", "fine", "draft"] as PrintMode[]).map((mode) => (
+                {(["fusion360", "fun", "useful"] as PrintMode[]).map((mode) => (
                   <button
                     key={mode}
                     type="button"
@@ -318,7 +376,7 @@ export function AboutBento({ onSelectSkill }: AboutBentoProps) {
                         : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
                     }`}
                   >
-                    {mode === "wireframe" ? "Fusion 360" : mode === "fine" ? "0.16mm" : "0.28mm"}
+                    {PRINT_MODES[mode].label}
                   </button>
                 ))}
               </div>
