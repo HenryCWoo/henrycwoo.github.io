@@ -3,10 +3,8 @@ import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from
 import {
   ArrowDown,
   ArrowUpRight,
-  Check,
   Clock,
   Command,
-  Copy,
   Github,
   Linkedin,
   MapPin,
@@ -33,7 +31,6 @@ const SPARK_EMOJIS = ["✨", "🎲", "🏓", "🎻", "🎶", "🇰🇷", "🇯�
 export function Hero({ onOpenCommand, shuffleSignal }: HeroProps) {
   const [factIndex, setFactIndex] = useState(0);
   const [shuffleCount, setShuffleCount] = useState(0);
-  const [copiedEmail, setCopiedEmail] = useState(false);
   const [chicagoTime, setChicagoTime] = useState("");
   const [sparks, setSparks] = useState<FloatingSpark[]>([]);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -105,16 +102,6 @@ export function Hero({ onOpenCommand, shuffleSignal }: HeroProps) {
   const handleMouseLeave = () => {
     mouseX.set(0);
     mouseY.set(0);
-  };
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
-    } catch {
-      window.location.href = `mailto:${PROFILE.email}`;
-    }
   };
 
   return (
@@ -224,24 +211,6 @@ export function Hero({ onOpenCommand, shuffleSignal }: HeroProps) {
                 Explore Projects
                 <ArrowUpRight className="w-4 h-4" />
               </a>
-
-              <button
-                type="button"
-                onClick={copyEmail}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/90 dark:bg-[#131a26]/90 border border-zinc-200 dark:border-white/12 text-zinc-800 dark:text-zinc-200 font-medium text-sm hover:border-blue-400 dark:hover:border-blue-400/60 transition-all cursor-pointer shadow-sm"
-              >
-                {copiedEmail ? (
-                  <>
-                    <Check className="w-4 h-4 text-emerald-500" />
-                    <span>Copied email!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5 text-zinc-400" />
-                    <span>{PROFILE.email}</span>
-                  </>
-                )}
-              </button>
             </motion.div>
 
             {/* Social Links & Command Hint */}

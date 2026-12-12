@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Briefcase,
   Code2,
-  Copy,
   Github,
   Home,
   Linkedin,
@@ -118,18 +117,6 @@ export function CommandPalette({
           onClose();
           document.getElementById("home")?.scrollIntoView({ behavior: "smooth" });
           setTimeout(onShuffleFact, 250);
-        },
-      },
-      {
-        id: "act-email",
-        group: "Actions",
-        label: "Copy Email Address",
-        subtitle: PROFILE.email,
-        keywords: "email contact mail copy",
-        icon: <Copy className="w-4 h-4" />,
-        run: () => {
-          navigator.clipboard?.writeText(PROFILE.email).catch(() => {});
-          onClose();
         },
       },
       {

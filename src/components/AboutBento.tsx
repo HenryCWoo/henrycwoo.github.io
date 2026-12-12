@@ -2,11 +2,8 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Box,
-  Check,
-  Copy,
   Gamepad2,
   Layers,
-  Mail,
   MapPin,
   Music,
   Plane,
@@ -65,23 +62,12 @@ export function AboutBento({ onSelectSkill }: AboutBentoProps) {
   const [selectedGame, setSelectedGame] = useState(0);
   const [selectedArt, setSelectedArt] = useState(0);
   const [printMode, setPrintMode] = useState<PrintMode>("functional");
-  const [copied, setCopied] = useState(false);
 
   const activeSport = SPORTS[selectedSport];
   const activeSpot = TRAVEL_SPOTS[selectedSpot];
   const activeGame = GAMING_INTERESTS[selectedGame];
   const activeArt = ARTS_CULTURE[selectedArt];
   const activePrint = PRINT_MODES[printMode];
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      window.location.href = `mailto:${PROFILE.email}`;
-    }
-  };
 
   return (
     <section id="about" className="relative py-20 sm:py-28">
@@ -147,34 +133,6 @@ export function AboutBento({ onSelectSkill }: AboutBentoProps) {
                   <p key={idx}>{paragraph}</p>
                 ))}
               </div>
-            </div>
-
-            {/* Contact Strip */}
-            <div className="mt-6 pt-5 border-t border-zinc-200/70 dark:border-white/10 flex flex-wrap items-center gap-2.5">
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors shadow-sm"
-              >
-                <Mail className="w-3.5 h-3.5" />
-                Say Hello
-              </a>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-zinc-100 hover:bg-zinc-200/80 dark:bg-white/8 dark:hover:bg-white/12 text-zinc-700 dark:text-zinc-200 text-xs font-mono transition-colors cursor-pointer"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-500" />
-                    Copied!
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5 text-zinc-400" />
-                    {PROFILE.email}
-                  </>
-                )}
-              </button>
             </div>
           </motion.div>
 

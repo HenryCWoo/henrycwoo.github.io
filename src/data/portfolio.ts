@@ -68,7 +68,6 @@ export const PROFILE = {
   timezone: "America/Chicago",
   subheadline:
     "Chicago-based Software Engineer working on AI Overviews at Google and UIUC CS alum. Off the clock, I design functional 3D prints in Fusion 360, play piano and violin, and chase rallies on the court.",
-  email: "henrycwoo@gmail.com",
   photo: "/images/profile.jpg",
   social: {
     github: "https://github.com/HenryCWoo",

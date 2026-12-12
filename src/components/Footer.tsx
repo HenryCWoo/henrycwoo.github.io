@@ -1,4 +1,4 @@
-import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUp, Github, Linkedin } from "lucide-react";
 import { PROFILE } from "../data/portfolio";
 
 export function Footer() {
@@ -41,13 +41,6 @@ export function Footer() {
             className="p-2.5 rounded-full bg-zinc-100 dark:bg-white/[0.06] text-zinc-600 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-500/10 transition-colors"
           >
             <Linkedin className="w-4 h-4" />
-          </a>
-          <a
-            href={`mailto:${PROFILE.email}`}
-            aria-label="Email Henry"
-            className="p-2.5 rounded-full bg-zinc-100 dark:bg-white/[0.06] text-zinc-600 dark:text-zinc-300 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-500/10 transition-colors"
-          >
-            <Mail className="w-4 h-4" />
           </a>
           <a
             href="#home"
