@@ -244,6 +244,132 @@ export function AboutBento({ onSelectSkill }: AboutBentoProps) {
                     {activePrint.tag}
                   </span>
                 </div>
+
+                {/* Isometric CAD Preview */}
+                <div className="my-3 flex items-center justify-center rounded-xl border border-blue-500/15 dark:border-blue-400/15 bg-blue-50/40 dark:bg-zinc-950/40 py-3 relative overflow-hidden">
+                  <span className="absolute top-2 left-2.5 text-[9px] font-mono text-blue-600/60 dark:text-blue-400/60">
+                    FUSION 360
+                  </span>
+                  <span className="absolute bottom-2 right-2.5 text-[9px] font-mono text-blue-600/60 dark:text-blue-400/60">
+                    1:1 CAD
+                  </span>
+                  <svg
+                    viewBox="0 0 140 110"
+                    className="w-36 h-28 overflow-visible"
+                    aria-label={`${activePrint.title} CAD preview`}
+                  >
+                    <polygon
+                      points="70,102 124,79 70,56 16,79"
+                      className="fill-blue-500/10 dark:fill-blue-400/10 stroke-blue-500/35 dark:stroke-blue-400/35"
+                      strokeWidth="1.2"
+                    />
+                    {printMode === "functional" && (
+                      <g>
+                        <polygon
+                          points="70,56 108,72 70,88 32,72"
+                          className="fill-blue-500/20 dark:fill-blue-400/25 stroke-blue-600 dark:stroke-blue-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="32,72 70,88 70,95 32,79"
+                          className="fill-blue-600/30 dark:fill-blue-500/35 stroke-blue-600 dark:stroke-blue-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="70,88 108,72 108,79 70,95"
+                          className="fill-orange-500/25 dark:fill-orange-400/25 stroke-orange-500 dark:stroke-orange-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="42,24 50,20 82,34 74,38"
+                          className="fill-blue-500/25 dark:fill-blue-400/30 stroke-blue-600 dark:stroke-blue-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="42,24 74,38 74,70 42,56"
+                          className="fill-blue-600/20 dark:fill-blue-500/25 stroke-blue-600 dark:stroke-blue-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="74,38 82,34 82,66 74,70"
+                          className="fill-orange-500/25 dark:fill-orange-400/25 stroke-orange-500 dark:stroke-orange-400"
+                          strokeWidth="1.5"
+                        />
+                        <ellipse
+                          cx="58"
+                          cy="44"
+                          rx="3"
+                          ry="4"
+                          className="fill-white/85 dark:fill-zinc-900/85 stroke-orange-500 dark:stroke-orange-400"
+                          strokeWidth="1.3"
+                        />
+                      </g>
+                    )}
+                    {printMode === "fun" && (
+                      <g>
+                        <polygon
+                          points="70,46 96,57 70,68 44,57"
+                          className="fill-blue-500/20 dark:fill-blue-400/25 stroke-blue-600 dark:stroke-blue-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="44,57 70,68 70,89 44,78"
+                          className="fill-blue-600/25 dark:fill-blue-500/30 stroke-blue-600 dark:stroke-blue-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="70,68 96,57 96,78 70,89"
+                          className="fill-orange-500/20 dark:fill-orange-400/25 stroke-orange-500 dark:stroke-orange-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="70,20 89,28 70,36 51,28"
+                          className="fill-amber-400/30 dark:fill-amber-400/25 stroke-amber-600 dark:stroke-amber-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="51,28 70,36 70,54 51,46"
+                          className="fill-blue-500/25 dark:fill-blue-400/30 stroke-blue-600 dark:stroke-blue-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="70,36 89,28 89,46 70,54"
+                          className="fill-orange-500/25 dark:fill-orange-400/30 stroke-orange-500 dark:stroke-orange-400"
+                          strokeWidth="1.5"
+                        />
+                        <circle cx="57" cy="39" r="1.7" className="fill-zinc-900 dark:fill-white" />
+                        <circle cx="64" cy="42" r="1.7" className="fill-zinc-900 dark:fill-white" />
+                      </g>
+                    )}
+                    {printMode === "gifts" && (
+                      <g>
+                        {/* Custom hexagonal coaster / nameplate */}
+                        <polygon
+                          points="70,32 104,47 104,73 70,88 36,73 36,47"
+                          className="fill-blue-500/20 dark:fill-blue-400/25 stroke-blue-600 dark:stroke-blue-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="36,73 70,88 70,95 36,80"
+                          className="fill-blue-600/30 dark:fill-blue-500/35 stroke-blue-600 dark:stroke-blue-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="70,88 104,73 104,80 70,95"
+                          className="fill-orange-500/25 dark:fill-orange-400/25 stroke-orange-500 dark:stroke-orange-400"
+                          strokeWidth="1.5"
+                        />
+                        <polygon
+                          points="70,42 92,52 92,68 70,78 48,68 48,52"
+                          className="fill-amber-400/25 dark:fill-amber-400/20 stroke-orange-500 dark:stroke-orange-400"
+                          strokeWidth="1.3"
+                          strokeDasharray="3 2"
+                        />
+                      </g>
+                    )}
+                  </svg>
+                </div>
+
                 <p className="mt-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
                   {activePrint.detail}
                 </p>
