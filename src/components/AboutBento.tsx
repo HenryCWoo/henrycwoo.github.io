@@ -27,26 +27,35 @@ interface AboutBentoProps {
   onSelectSkill: (skill: string) => void;
 }
 
-type PrintMode = "fusion360" | "fun" | "useful";
+type PrintMode = "functional" | "fun" | "gifts";
 
 const PRINT_MODES: Record<
   PrintMode,
-  { label: string; caption: string; tag: string }
+  { label: string; title: string; tag: string; detail: string; examples: string[] }
 > = {
-  fusion360: {
-    label: "Fusion 360",
-    caption: "Fusion 360 · Parametric CAD",
-    tag: "CAD",
+  functional: {
+    label: "Functional",
+    title: "Desk Mounts & Organizers",
+    tag: "PETG / PLA+",
+    detail:
+      "Parametric Fusion 360 designs that solve everyday annoyances—custom-fitted to exact millimeter measurements.",
+    examples: ["Under-desk cable clips", "Headphone & controller hooks", "Drawer dividers", "Replacement parts"],
   },
   fun: {
     label: "Fun",
-    caption: "Articulated Desk Buddy · PLA+",
-    tag: "Fun",
+    title: "Gadgets & Desk Toys",
+    tag: "PLA+",
+    detail:
+      "Playful mechanical prints and tactile desk companions—great for testing tolerances, hinges, and snap-fits.",
+    examples: ["Articulated desk buddies", "Mechanical fidgets", "Custom keycaps", "Display stands"],
   },
-  useful: {
-    label: "Useful",
-    caption: "Desk Mount & Tray · PETG",
-    tag: "Useful",
+  gifts: {
+    label: "Gifts",
+    title: "Personalized Keepsakes",
+    tag: "Multi-color",
+    detail:
+      "One-off custom prints designed from scratch for friends and family—tailored to their hobbies and inside jokes.",
+    examples: ["Custom coasters", "Personalized nameplates", "Board game inserts", "Mini trophies"],
   },
 };
 
@@ -55,7 +64,7 @@ export function AboutBento({ onSelectSkill }: AboutBentoProps) {
   const [selectedSpot, setSelectedSpot] = useState(0);
   const [selectedGame, setSelectedGame] = useState(0);
   const [selectedArt, setSelectedArt] = useState(0);
-  const [printMode, setPrintMode] = useState<PrintMode>("fusion360");
+  const [printMode, setPrintMode] = useState<PrintMode>("functional");
   const [copied, setCopied] = useState(false);
 
   const activeSport = SPORTS[selectedSport];
@@ -195,198 +204,61 @@ export function AboutBento({ onSelectSkill }: AboutBentoProps) {
                 Designing parametric models in Fusion 360—from practical mounts and organizers to custom gifts.
               </p>
 
-              {/* Interactive Isometric Print Preview */}
-              <div className="my-4 flex-1 flex items-center justify-center rounded-2xl border border-blue-500/15 dark:border-blue-400/15 bg-white/50 dark:bg-zinc-900/40 p-4 min-h-[175px] relative overflow-hidden">
-                <div className="absolute top-2.5 left-3 text-[10px] font-mono text-blue-600/60 dark:text-blue-400/60">
-                  X:0 Y:0 Z:0
-                </div>
-                <div className="absolute bottom-2.5 right-3 text-[10px] font-mono text-blue-600/60 dark:text-blue-400/60">
-                  1:1 SCALE
-                </div>
-                <div className="relative w-48 h-40 flex items-center justify-center">
-                  <svg
-                    viewBox="0 0 140 120"
-                    className="w-full h-full overflow-visible"
-                    aria-label={`3D model preview in ${activePrint.label} mode`}
-                  >
-                    <polygon
-                      points="70,108 128,84 70,60 12,84"
-                      className="fill-blue-500/10 dark:fill-blue-400/10 stroke-blue-500/35 dark:stroke-blue-400/35"
-                      strokeWidth="1.2"
-                    />
-                    {printMode === "fusion360" && (
-                      <motion.g
-                        key="fusion360"
-                        initial={{ opacity: 0, y: -4 }}
-                        animate={{ opacity: 1, y: -2 }}
-                        transition={{ type: "spring", stiffness: 220, damping: 18 }}
-                      >
-                        <polygon
-                          points="70,22 106,38 70,54 34,38"
-                          className="fill-blue-500/5 stroke-blue-600 dark:stroke-blue-400"
-                          strokeWidth="1.6"
-                          strokeDasharray="4 3"
-                        />
-                        <polygon
-                          points="34,38 70,54 70,92 34,76"
-                          className="fill-transparent stroke-blue-600/80 dark:stroke-blue-400/80"
-                          strokeWidth="1.6"
-                          strokeDasharray="4 3"
-                        />
-                        <polygon
-                          points="70,54 106,38 106,76 70,92"
-                          className="fill-transparent stroke-orange-500/85 dark:stroke-orange-400/85"
-                          strokeWidth="1.6"
-                          strokeDasharray="4 3"
-                        />
-                        {[
-                          [70, 22],
-                          [106, 38],
-                          [70, 54],
-                          [34, 38],
-                          [34, 76],
-                          [70, 92],
-                          [106, 76],
-                        ].map(([cx, cy], idx) => (
-                          <circle
-                            key={idx}
-                            cx={cx}
-                            cy={cy}
-                            r="2.8"
-                            className="fill-orange-500 dark:fill-amber-400"
-                          />
-                        ))}
-                      </motion.g>
-                    )}
-
-                    {printMode === "fun" && (
-                      <motion.g
-                        key="fun"
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ type: "spring", stiffness: 240, damping: 18 }}
-                      >
-                        {/* Fun Print: Playful 3D-printed desk buddy / stacked mascot */}
-                        {/* Base body */}
-                        <polygon
-                          points="70,48 98,60 70,72 42,60"
-                          className="fill-blue-500/20 dark:fill-blue-400/25 stroke-blue-600 dark:stroke-blue-400"
-                          strokeWidth="1.5"
-                        />
-                        <polygon
-                          points="42,60 70,72 70,94 42,82"
-                          className="fill-blue-600/25 dark:fill-blue-500/30 stroke-blue-600 dark:stroke-blue-400"
-                          strokeWidth="1.5"
-                        />
-                        <polygon
-                          points="70,72 98,60 98,82 70,94"
-                          className="fill-orange-500/20 dark:fill-orange-400/25 stroke-orange-500 dark:stroke-orange-400"
-                          strokeWidth="1.5"
-                        />
-                        {/* Head */}
-                        <polygon
-                          points="70,22 90,31 70,40 50,31"
-                          className="fill-amber-400/30 dark:fill-amber-400/25 stroke-amber-600 dark:stroke-amber-400"
-                          strokeWidth="1.5"
-                        />
-                        <polygon
-                          points="50,31 70,40 70,58 50,49"
-                          className="fill-blue-500/25 dark:fill-blue-400/30 stroke-blue-600 dark:stroke-blue-400"
-                          strokeWidth="1.5"
-                        />
-                        <polygon
-                          points="70,40 90,31 90,49 70,58"
-                          className="fill-orange-500/25 dark:fill-orange-400/30 stroke-orange-500 dark:stroke-orange-400"
-                          strokeWidth="1.5"
-                        />
-                        {/* Cute eyes */}
-                        <circle cx="57" cy="42" r="1.8" className="fill-zinc-900 dark:fill-white" />
-                        <circle cx="64" cy="45" r="1.8" className="fill-zinc-900 dark:fill-white" />
-                      </motion.g>
-                    )}
-
-                    {printMode === "useful" && (
-                      <motion.g
-                        key="useful"
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ type: "spring", stiffness: 240, damping: 18 }}
-                      >
-                        {/* Useful Print: Functional L-bracket / desk organizer tray */}
-                        {/* Base tray */}
-                        <polygon
-                          points="70,58 110,75 70,92 30,75"
-                          className="fill-blue-500/20 dark:fill-blue-400/25 stroke-blue-600 dark:stroke-blue-400"
-                          strokeWidth="1.5"
-                        />
-                        <polygon
-                          points="30,75 70,92 70,99 30,82"
-                          className="fill-blue-600/30 dark:fill-blue-500/35 stroke-blue-600 dark:stroke-blue-400"
-                          strokeWidth="1.5"
-                        />
-                        <polygon
-                          points="70,92 110,75 110,82 70,99"
-                          className="fill-orange-500/25 dark:fill-orange-400/25 stroke-orange-500 dark:stroke-orange-400"
-                          strokeWidth="1.5"
-                        />
-                        {/* Vertical mount wall */}
-                        <polygon
-                          points="42,26 50,22 82,36 74,40"
-                          className="fill-blue-500/25 dark:fill-blue-400/30 stroke-blue-600 dark:stroke-blue-400"
-                          strokeWidth="1.5"
-                        />
-                        <polygon
-                          points="42,26 74,40 74,72 42,58"
-                          className="fill-blue-600/20 dark:fill-blue-500/25 stroke-blue-600 dark:stroke-blue-400"
-                          strokeWidth="1.5"
-                        />
-                        <polygon
-                          points="74,40 82,36 82,68 74,72"
-                          className="fill-orange-500/25 dark:fill-orange-400/25 stroke-orange-500 dark:stroke-orange-400"
-                          strokeWidth="1.5"
-                        />
-                        {/* Mounting screw hole */}
-                        <ellipse
-                          cx="58"
-                          cy="46"
-                          rx="3.2"
-                          ry="4.2"
-                          className="fill-white/80 dark:fill-zinc-900/80 stroke-orange-500 dark:stroke-orange-400"
-                          strokeWidth="1.3"
-                        />
-                      </motion.g>
-                    )}
-                  </svg>
-                </div>
+              {/* Concrete Print Category Showcase */}
+              <div className="mt-4 flex flex-wrap gap-2">
+                {(["functional", "fun", "gifts"] as PrintMode[]).map((mode) => {
+                  const active = printMode === mode;
+                  return (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={() => setPrintMode(mode)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                        active
+                          ? "bg-blue-600 text-white shadow-sm shadow-blue-600/25"
+                          : "bg-white/80 dark:bg-white/8 text-zinc-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-white/14 border border-zinc-200/70 dark:border-white/10"
+                      }`}
+                    >
+                      {PRINT_MODES[mode].label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Mode Switcher */}
-            <div>
-              <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-2">
-                <span className="inline-flex items-center gap-1">
-                  <Layers className="w-3 h-3" />
-                  {activePrint.caption}
-                </span>
-                <span>interactive</span>
-              </div>
-              <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-zinc-900/[0.05] dark:bg-white/[0.06]">
-                {(["fusion360", "fun", "useful"] as PrintMode[]).map((mode) => (
-                  <button
-                    key={mode}
-                    type="button"
-                    onClick={() => setPrintMode(mode)}
-                    className={`px-2 py-1.5 rounded-lg text-[11px] font-medium transition-all cursor-pointer ${
-                      printMode === mode
-                        ? "bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-sm"
-                        : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
-                    }`}
-                  >
-                    {PRINT_MODES[mode].label}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={printMode}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="mt-5 p-4 rounded-2xl bg-white/80 dark:bg-zinc-900/60 border border-blue-200/70 dark:border-blue-400/20"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-display font-semibold text-sm text-zinc-950 dark:text-white">
+                    {activePrint.title}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-mono text-blue-700 dark:text-blue-300">
+                    <Layers className="w-3 h-3" />
+                    {activePrint.tag}
+                  </span>
+                </div>
+                <p className="mt-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                  {activePrint.detail}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {activePrint.examples.map((ex) => (
+                    <span
+                      key={ex}
+                      className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-blue-500/10 text-blue-700 dark:text-blue-300"
+                    >
+                      {ex}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </motion.div>
 
           {/* Card 3: Competitive Gaming & Game Nights (6 cols) */}
