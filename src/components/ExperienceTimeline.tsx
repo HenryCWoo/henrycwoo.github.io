@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { AWARDS, EDUCATION, EXPERIENCES } from "../data/portfolio";
+import { OrgLogo } from "./OrgLogo";
 
 interface ExperienceTimelineProps {
   onSelectSkill: (skill: string) => void;
@@ -151,29 +152,32 @@ export function ExperienceTimeline({ onSelectSkill }: ExperienceTimelineProps) {
                           aria-expanded={isOpen}
                           className="w-full text-left p-5 sm:p-6 flex items-start justify-between gap-4 cursor-pointer"
                         >
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <h3 className="font-display font-bold text-lg sm:text-xl text-zinc-950 dark:text-white">
-                                {exp.company}
-                              </h3>
-                              {exp.current && (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-                                  Current
+                          <div className="flex items-start gap-3.5 min-w-0">
+                            <OrgLogo company={exp.company} />
+                            <div className="min-w-0">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <h3 className="font-display font-bold text-lg sm:text-xl text-zinc-950 dark:text-white">
+                                  {exp.company}
+                                </h3>
+                                {exp.current && (
+                                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                                    Current
+                                  </span>
+                                )}
+                              </div>
+
+                              <p className="mt-0.5 text-sm sm:text-[15px] font-medium text-blue-600 dark:text-blue-400">
+                                {exp.role}
+                              </p>
+
+                              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                                <span>{exp.period}</span>
+                                <span>•</span>
+                                <span className="inline-flex items-center gap-1">
+                                  <MapPin className="w-3 h-3" />
+                                  {exp.location}
                                 </span>
-                              )}
-                            </div>
-
-                            <p className="mt-0.5 text-sm sm:text-[15px] font-medium text-blue-600 dark:text-blue-400">
-                              {exp.role}
-                            </p>
-
-                            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-zinc-500 dark:text-zinc-400">
-                              <span>{exp.period}</span>
-                              <span>•</span>
-                              <span className="inline-flex items-center gap-1">
-                                <MapPin className="w-3 h-3" />
-                                {exp.location}
-                              </span>
+                              </div>
                             </div>
                           </div>
 
@@ -263,12 +267,15 @@ export function ExperienceTimeline({ onSelectSkill }: ExperienceTimelineProps) {
                     className="bento-card rounded-3xl p-6 flex flex-col"
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-orange-500/12 text-orange-700 dark:text-orange-300">
-                          <GraduationCap className="w-3.5 h-3.5" />
-                          UIUC · Fighting Illini
-                        </span>
-                        <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                      <div className="flex items-start justify-between gap-3 mb-3">
+                        <div className="flex items-center gap-3">
+                          <OrgLogo company={edu.school} size="sm" />
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-orange-500/12 text-orange-700 dark:text-orange-300">
+                            <GraduationCap className="w-3.5 h-3.5" />
+                            UIUC · Fighting Illini
+                          </span>
+                        </div>
+                        <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400 pt-1">
                           {edu.graduated}
                         </span>
                       </div>
