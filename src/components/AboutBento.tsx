@@ -177,7 +177,7 @@ export function AboutBento({ onSelectSkill }: AboutBentoProps) {
             transition={{ duration: 0.45, delay: 0.06 }}
             className="md:col-span-5 bento-card bg-cad-grid rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden"
           >
-            <div>
+            <div className="flex-1 flex flex-col">
               <div className="flex items-center justify-between gap-2 mb-3">
                 <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-blue-600 dark:text-blue-400">
                   <Box className="w-3.5 h-3.5" />
@@ -196,8 +196,14 @@ export function AboutBento({ onSelectSkill }: AboutBentoProps) {
               </p>
 
               {/* Interactive Isometric Print Preview */}
-              <div className="my-5 flex items-center justify-center">
-                <div className="relative w-36 h-32 flex items-center justify-center">
+              <div className="my-4 flex-1 flex items-center justify-center rounded-2xl border border-blue-500/15 dark:border-blue-400/15 bg-white/50 dark:bg-zinc-900/40 p-4 min-h-[175px] relative overflow-hidden">
+                <div className="absolute top-2.5 left-3 text-[10px] font-mono text-blue-600/60 dark:text-blue-400/60">
+                  X:0 Y:0 Z:0
+                </div>
+                <div className="absolute bottom-2.5 right-3 text-[10px] font-mono text-blue-600/60 dark:text-blue-400/60">
+                  1:1 SCALE
+                </div>
+                <div className="relative w-48 h-40 flex items-center justify-center">
                   <svg
                     viewBox="0 0 140 120"
                     className="w-full h-full overflow-visible"
