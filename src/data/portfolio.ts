@@ -237,7 +237,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     id: "google-secops",
     company: "Google",
     role: "Software Engineer — Google Security Operations",
-    period: "Mar 2022 — Feb 2025",
+    period: "Mar 2022 — Dec 2024",
     location: "Chicago, IL",
     summary:
       "Engineered features and infrastructure for Google Security Operations, Google Cloud's security analytics platform.",
